@@ -1,0 +1,586 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book Nest - Online Bookstore</title>
+
+<style>
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf3;
+    color: #39291f;
+}
+
+/* NAVBAR */
+
+header {
+    background: #4b3026;
+    padding: 18px 6%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #f5d6a0;
+    font-size: 26px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #f5c77e;
+}
+
+.cart-btn {
+    background: #f0c27b;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.menu-btn {
+    display: none;
+    padding: 8px 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 420px;
+
+    background:
+    linear-gradient(#0007, #0007),
+    url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1400")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    padding: 50px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.shop-btn {
+    display: inline-block;
+    background: #e9b96e;
+    color: #39291f;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* CATEGORIES */
+
+.categories {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size: 30px;
+}
+
+.category-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.category {
+    background: #f2dfc2;
+    padding: 20px 30px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category:hover {
+    background: #e9b96e;
+    transform: translateY(-5px);
+}
+
+/* BOOK SECTION */
+
+.books-section {
+    padding: 55px 7%;
+    text-align: center;
+}
+
+#searchInput {
+    width: 80%;
+    max-width: 450px;
+    padding: 14px;
+    margin-bottom: 35px;
+    border: 1px solid #c9a77b;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.book-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.book-card {
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0001;
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-8px);
+}
+
+.book-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.book-card h3 {
+    margin-bottom: 8px;
+}
+
+.book-card p {
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.book-card h4 {
+    color: #9a5c28;
+    margin-bottom: 12px;
+}
+
+.book-card button {
+    background: #4b3026;
+    color: white;
+    border: none;
+    padding: 11px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.book-card button:hover {
+    background: #80543e;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    background: #f2dfc2;
+    padding: 55px 10%;
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #4b3026;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .book-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding: 20px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero {
+        min-height: 350px;
+    }
+
+    .book-container {
+        grid-template-columns: 1fr;
+    }
+
+    #searchInput {
+        width: 100%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<nav class="navbar">
+
+<h2 class="logo">📚 Book Nest</h2>
+
+<div class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#books">Books</a>
+<a href="#categories">Categories</a>
+<a href="#about">About</a>
+</div>
+
+<button class="cart-btn" onclick="showCart()">
+🛒 Cart (<span id="cartCount">0</span>)
+</button>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+</nav>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>Discover Your Next Favourite Book</h1>
+
+<p>
+Explore stories, knowledge and adventures
+with Book Nest. Find your favourite books
+at affordable prices.
+</p>
+
+<a href="#books" class="shop-btn">
+Explore Books
+</a>
+
+</div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories" id="categories">
+
+<h2>Explore Categories</h2>
+
+<div class="category-list">
+
+<div class="category" onclick="filterBooks('Fiction')">
+📖 Fiction
+</div>
+
+<div class="category" onclick="filterBooks('Education')">
+💡 Education
+</div>
+
+
+<div class="category" onclick="filterBooks('Mystery')">
+🔍 Mystery
+</div>
+
+<div class="category" onclick="filterBooks('All')">
+📚 All Books
+</div>
+
+</div>
+</section>
+
+<!-- BOOKS -->
+
+<section class="books-section" id="books">
+
+<h2>Popular Books</h2>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search your favourite book..."
+oninput="searchBooks()"
+>
+
+<div class="book-container" id="bookContainer">
+
+<div class="book-card" data-name="Atomic Habits"
+data-category="Education">
+
+<img src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"
+alt="Atomic Habits">
+
+<h3>Atomic Habits</h3>
+<p>James Clear</p>
+<h4>₹350</h4>
+
+<button onclick="addToCart('Atomic Habits',350)">
+Add to Cart
+</button>
+
+</div>
+
+<div class="book-card" data-name="The Alchemist"
+data-category="Fiction">
+
+<img src="https://covers.openlibrary.org/b/isbn/9780061122415-L.jpg"
+alt="The Alchemist">
+
+<h3>The Alchemist</h3>
+<p>Paulo Coelho</p>
+<h4>₹280</h4>
+
+<button onclick="addToCart('The Alchemist',280)">
+Add to Cart
+</button>
+
+</div>
+
+<div class="book-card" data-name="Rich Dad Poor Dad"
+data-category="Education">
+
+<img src="https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg"
+alt="Rich Dad Poor Dad">
+
+<h3>Rich Dad Poor Dad</h3>
+<p>Robert Kiyosaki</p>
+<h4>₹320</h4>
+
+<button onclick="addToCart('Rich Dad Poor Dad',320)">
+Add to Cart
+</button>
+
+</div>
+
+<div class="book-card" data-name="Ikigai"
+data-category="Romance">
+
+<img src="https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg"
+alt="Ikigai">
+
+<h3>Ikigai</h3>
+<p>Hector Garcia</p>
+<h4>₹250</h4>
+
+<button onclick="addToCart('Ikigai',250)">
+Add to Cart
+</button>
+
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<h2>About Book Nest</h2>
+
+<p>
+Book Nest is an online bookstore designed for
+book lovers. Our goal is to make discovering
+and exploring books simple, enjoyable and
+accessible to everyone.
+</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>© 2026 Book Nest | Your Cozy Book Corner 📚</p>
+
+</footer>
+
+<script>
+
+/* SHOPPING CART */
+
+let cart = [];
+
+function addToCart(name, price) {
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    document.getElementById("cartCount").innerText =
+        cart.length;
+
+    alert(name + " added to your cart!");
+
+}
+
+/* DISPLAY CART */
+
+function showCart() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let message = "Your Shopping Cart:\n\n";
+    let total = 0;
+
+    cart.forEach(function(book, index) {
+
+        message += (index + 1) + ". " +
+                   book.name + " - ₹" +
+                   book.price + "\n";
+
+        total += book.price;
+
+    });
+
+    message += "\nTotal Amount: ₹" + total;
+
+    alert(message);
+
+}
+
+/* SEARCH BOOKS */
+
+function searchBooks() {
+
+    let input = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    let books = document.querySelectorAll(".book-card");
+
+    books.forEach(function(book) {
+
+        let name = book.dataset.name.toLowerCase();
+
+        if (name.includes(input)) {
+            book.style.display = "block";
+        } else {
+            book.style.display = "none";
+        }
+
+    });
+
+}
+
+/* CATEGORY FILTER */
+
+function filterBooks(category) {
+
+    let books = document.querySelectorAll(".book-card");
+
+    document.getElementById("searchInput").value = "";
+
+    books.forEach(function(book) {
+
+        let bookCategory = book.dataset.category;
+
+        if (category === "All" ||
+            bookCategory === category) {
+
+            book.style.display = "block";
+
+        } else {
+
+            book.style.display = "none";
+
+        }
+
+    });
+
+    document.getElementById("books").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+/* MOBILE MENU */
+
+function toggleMenu() {
+
+    document.getElementById("navLinks")
+        .classList.toggle("active");
+
+}
+
+</script>
+
+</body>
+</html>
